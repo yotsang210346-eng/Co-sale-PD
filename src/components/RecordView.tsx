@@ -291,7 +291,7 @@ export function RecordView({
                       <ProductImage
                         src={p.img}
                         alt={displayName}
-                        className="w-12 h-12 rounded-md object-cover shrink-0 border border-outline-variant"
+                        className="w-14 h-14 rounded-md object-cover shrink-0 border border-outline-variant"
                       />
                     )}
                     <div className="min-w-0">

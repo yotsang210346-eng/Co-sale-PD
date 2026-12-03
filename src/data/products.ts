@@ -1,7 +1,12 @@
+import brandLogoImg from '../assets/images/brand_logo_knc_1796286799520.jpg';
+import breastFilletImg from '../assets/images/chicken_breast_fillet_1796286799101.jpg';
+import wingsCutsImg from '../assets/images/chicken_wings_cuts_1796286801281.jpg';
+import thighDrumstickImg from '../assets/images/chicken_thigh_drumstick_1796286801478.jpg';
+import feetGibletsImg from '../assets/images/chicken_feet_giblets_1796286802219.jpg';
+import grilledChickenImg from '../assets/images/grilled_khao_suan_kwang_1796286801567.jpg';
 import { BusinessProfile, Product, Transaction } from '../types';
 
-export const LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrA_wZY7vqzaqPysQQkOy1jnyiYH70URgnfBHjorhRdaTt9OvhzfZ78pDVmR7xuk1TmyRMgues7nIrbH7iSxGjaPT1G3sQ9zObhnoVNUtiqOuY1t8Wynu4xXKE6uGa5_Oe87A9Gr92LrGbhzrG3uvm-F7d4P9tAhEQwGtKZAECq2cVi23DMGxY7i5Qtgd6RqIbbdYD0FZ8RooLrzsntoF64LHRtG9lNk31UlbeN787VbWBGu6fNeyqjrBkA';
+export const LOGO_URL = brandLogoImg;
 
 export const PRODUCTS: Product[] = [
   {
@@ -13,6 +18,7 @@ export const PRODUCTS: Product[] = [
     price: 63,
     unitKg: 10,
     cat: 'fresh',
+    img: thighDrumstickImg,
   },
   {
     id: 'p2',
@@ -23,6 +29,7 @@ export const PRODUCTS: Product[] = [
     price: 74,
     unitKg: 5,
     cat: 'fresh',
+    img: breastFilletImg,
   },
   {
     id: 'p3',
@@ -33,6 +40,7 @@ export const PRODUCTS: Product[] = [
     price: 84,
     unitKg: 5,
     cat: 'fresh',
+    img: breastFilletImg,
   },
   {
     id: 'p4',
@@ -43,6 +51,7 @@ export const PRODUCTS: Product[] = [
     price: 89,
     unitKg: 5,
     cat: 'fresh',
+    img: breastFilletImg,
   },
   {
     id: 'p5',
@@ -53,6 +62,7 @@ export const PRODUCTS: Product[] = [
     price: 79,
     unitKg: 5,
     cat: 'fresh',
+    img: wingsCutsImg,
   },
   {
     id: 'p6',
@@ -63,6 +73,7 @@ export const PRODUCTS: Product[] = [
     price: 103,
     unitKg: 5,
     cat: 'fresh',
+    img: wingsCutsImg,
   },
   {
     id: 'p7',
@@ -73,6 +84,7 @@ export const PRODUCTS: Product[] = [
     price: 90,
     unitKg: 5,
     cat: 'fresh',
+    img: wingsCutsImg,
   },
   {
     id: 'p8',
@@ -83,6 +95,7 @@ export const PRODUCTS: Product[] = [
     price: 123,
     unitKg: 5,
     cat: 'fresh',
+    img: wingsCutsImg,
   },
   {
     id: 'p9',
@@ -93,6 +106,7 @@ export const PRODUCTS: Product[] = [
     price: 17,
     unitKg: 5,
     cat: 'fresh',
+    img: wingsCutsImg,
   },
   {
     id: 'p10',
@@ -103,6 +117,7 @@ export const PRODUCTS: Product[] = [
     price: 82,
     unitKg: 5,
     cat: 'fresh',
+    img: thighDrumstickImg,
   },
   {
     id: 'p11',
@@ -113,7 +128,7 @@ export const PRODUCTS: Product[] = [
     price: 93,
     unitKg: 5,
     cat: 'fresh',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBFRY__u8DC9SjzrX3Q82Udb2pYBuVnFj6qbtmN0Ih-WyX-8zeWy03hbRX4431yEoCjIj50dMoEHrjgViA8rpys77HIWA6Lrm2Iqs4YsznBbvlj7PoSwRq9IRYQj-vF-e3EUb6KzLgxLvvvxcwhDCi-sCZB-yoj-EqpM84kPcX8rOISe-ORBqaHZxSBCZe3Z8QSY3HM-VV7SKJbgSYkUjf744-n0CePNBUn_AdpDeaIB2ed2NNiVwQGJNEc',
+    img: thighDrumstickImg,
   },
   {
     id: 'p12',
@@ -124,7 +139,7 @@ export const PRODUCTS: Product[] = [
     price: 87,
     unitKg: 5,
     cat: 'fresh',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDtk9evEHbUxZkdUez9_kPF1UCyUUJBdDlyVJyadSx0BPBdMLpjXoK4qP1-uulFGtSDmrGhxyFTsmwhiAAMDwne3pDnzjgAR6z-0fQtkntX-aP0vbNLfIYlFZH4QCLTmyrepesg8bVnf7Ck0t6eJlluDUuoXxJeMjKtEdhwxL-j2qqd7xr5RT41yMxvw07QbtAkWGm-hf2_wbIMqpnXuMwE1N-0yCHKBdjeizAtd2jMNsWZdxCSiiJzUr-C',
+    img: thighDrumstickImg,
   },
   {
     id: 'p13',
@@ -135,6 +150,7 @@ export const PRODUCTS: Product[] = [
     price: 90,
     unitKg: 5,
     cat: 'fresh',
+    img: thighDrumstickImg,
   },
   {
     id: 'p14',
@@ -145,6 +161,7 @@ export const PRODUCTS: Product[] = [
     price: 90,
     unitKg: 5,
     cat: 'fresh',
+    img: thighDrumstickImg,
   },
   {
     id: 'p15',
@@ -155,6 +172,7 @@ export const PRODUCTS: Product[] = [
     price: 47,
     unitKg: 5,
     cat: 'fresh',
+    img: feetGibletsImg,
   },
   {
     id: 'p16',
@@ -165,6 +183,7 @@ export const PRODUCTS: Product[] = [
     price: 58,
     unitKg: 5,
     cat: 'fresh',
+    img: feetGibletsImg,
   },
   {
     id: 'p17',
@@ -175,6 +194,7 @@ export const PRODUCTS: Product[] = [
     price: 57,
     unitKg: 5,
     cat: 'fresh',
+    img: feetGibletsImg,
   },
   {
     id: 'p18',
@@ -185,6 +205,7 @@ export const PRODUCTS: Product[] = [
     price: 20,
     unitKg: 5,
     cat: 'fresh',
+    img: feetGibletsImg,
   },
   {
     id: 'p19',
@@ -195,7 +216,7 @@ export const PRODUCTS: Product[] = [
     price: 65,
     unitKg: 5,
     cat: 'promo',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDjO7wjRL-YeVOKwYaRDAcBZX9wImDtOoU7Ith2LlTVqNxzRTbe8pwx5dEGxWeEidqoznAuHlyhVbu2ZX8f0VvtI-_wc8xp11il6rNtepZdA5ZMAMc7axe9qeM4TkRVc1l7JBGmoK2OJzyB9l--K6xBrpbrkjn4AePXIyrXZ5retIxt3lafRkbyOq00UMO67RYpFtURzFP_B8QGEjCWt7rH38LXtmoFqlxXg036wldhesuqlApI2SPJhvw',
+    img: feetGibletsImg,
   },
   {
     id: 'p20',
@@ -206,6 +227,7 @@ export const PRODUCTS: Product[] = [
     price: 55,
     unitKg: 5,
     cat: 'fresh',
+    img: feetGibletsImg,
   },
   {
     id: 'p21',
@@ -216,6 +238,7 @@ export const PRODUCTS: Product[] = [
     price: 63,
     unitKg: 5,
     cat: 'fresh',
+    img: breastFilletImg,
   },
   {
     id: 'p22',
@@ -226,7 +249,7 @@ export const PRODUCTS: Product[] = [
     price: 80,
     unitKg: 10,
     cat: 'grilled',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrAwmXqpYWhjDikfK1gTcboQ-RKSfYBUgHo2SIpXfykv5EFJRcRx0EDTRFWcB8Qaq8rlghaJlOFKtVgN8sgUvW6uAGF-Q-E1iP5J9eUn_TVuwsiHB2EriWzwbS2BrqQA6lBrILTxwrxnD8dDDQN3i6Nhpy5CS0spRzK-RmwESqzf2hRaWj00gUTG5rCO5QCzTYrGHa4Ym3zhOukpW0O6jBDE0nswitycJ_so_b5vw52ryVK0nmCClZ1xcHQ',
+    img: grilledChickenImg,
   },
   {
     id: 'p23',
@@ -237,6 +260,7 @@ export const PRODUCTS: Product[] = [
     price: 90,
     unitKg: 10,
     cat: 'grilled',
+    img: grilledChickenImg,
   },
   {
     id: 'p24',
@@ -247,7 +271,7 @@ export const PRODUCTS: Product[] = [
     price: 110,
     unitKg: 5,
     cat: 'grilled',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDty7YRmWRSiIKekOF1ffz2SMbS1Xai-txc_HoboYDusZ_qvgE0xTZavwYaU7neB_hKbxc2VQBz9sUDNSZAWDbERevVVWashK0qu6rhRTbijT2COxMY56_KK50ZlcfggEtKtYUVXBz9qEkwYas9VBMnmsnqn29uTzn3oS9cYyuLnPd7u9xLzm91Y6-vyQEuQohzFSm0lNzhulWpGpml3AfPwB40f_EtCcikXIU8figLEubc3WxO7zfShrEr',
+    img: grilledChickenImg,
   },
   {
     id: 'p25',
@@ -258,6 +282,7 @@ export const PRODUCTS: Product[] = [
     price: 120,
     unitKg: 10,
     cat: 'grilled',
+    img: grilledChickenImg,
   },
   {
     id: 'p26',
@@ -268,7 +293,7 @@ export const PRODUCTS: Product[] = [
     price: 85,
     unitKg: 2,
     cat: 'promo',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDymPaIGeM3PvdyjHcN_ElYirms0-NKNoZKA_M9y_Q3xGUbhOPXh2Lvv-dQ3EfoaX_iSPjulCtPWRdxS5qdfe4ZNYMz0A3ouEJkwZs3hNNMS-P1EHW9D7SLQkW2woY4OX7oY4tGqQoEhpEyJFerNqWZV7huNHl3qYMgcm4KW-KZ2vlIrHjFbQExQuX5I6cKuoICWJ5pAHLzSxoLWRSxsyhwxKnpmmMh2VGW39H4FxUfCISP8l8a0y6Eev5Z',
+    img: thighDrumstickImg,
   },
 ];
 
