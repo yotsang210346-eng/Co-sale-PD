@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ไก่นำโชค จำกัด — บันทึกรายรับ-รายจ่าย &amp; เลือกสินค้า</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11aa93c1334bbc5e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#B91C1C',
+        'brand-gold': '#FACC15',
+        'on-brand-gold': '#3C2F00',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'primary': '#93000B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B91C1C',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC3',
+        'on-secondary-container': '#4D2600',
+        'tertiary': '#735C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFE083',
+        'on-tertiary-container': '#3C2F00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F5',
+        'on-background': '#1F1B17',
+        'surface': '#FFF8F5',
+        'surface-dim': '#E2D8D2',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCF2EB',
+        'surface-container': '#F6ECE6',
+        'surface-container-high': '#F0E6E0',
+        'surface-container-highest': '#EAE1DA',
+        'on-surface': '#1F1B17',
+        'surface-variant': '#FFDAD6',
+        'on-surface-variant': '#5B403D',
+        'outline': '#8F6F6C',
+        'outline-variant': '#E4BEB9',
+        'inverse-surface': '#342F2B',
+        'inverse-on-surface': '#F9EFE8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Noto+Sans+Myanmar:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Commissioner', 'Noto Sans Thai', 'Noto Sans Myanmar', sans-serif; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col max-w-5xl mx-auto bg-surface">
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-primary text-on-primary px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-primary-container">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_wZY7vqzaqPysQQkOy1jnyiYH70URgnfBHjorhRdaTt9OvhzfZ78pDVmR7xuk1TmyRMgues7nIrbH7iSxGjaPT1G3sQ9zObhnoVNUtiqOuY1t8Wynu4xXKE6uGa5_Oe87A9Gr92LrGbhzrG3uvm-F7d4P9tAhEQwGtKZAECq2cVi23DMGxY7i5Qtgd6RqIbbdYD0FZ8RooLrzsntoF64LHRtG9lNk31UlbeN787VbWBGu6fNeyqjrBkA" alt="โลโก้บริษัท ไก่นำโชค จำกัด" class="w-10 h-10 rounded-full object-cover border-2 border-brand-gold shrink-0 bg-surface-container-lowest" data-stitch-original-src="57b52aa76da809d4===../../uploads/logo1_0-31c1f8.jpg">
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md text-on-primary truncate" data-i18n="brandName">ไก่นำโชค จำกัด</h1>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-brand-gold inline-block"></span>
+            <span class="font-label text-label-sm text-brand-gold truncate">Firebase: Co sale-PD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language Switcher TH / EN / MM -->
+      <div role="group" aria-label="Language switcher" class="inline-flex items-center p-gutter-xs rounded-full bg-primary-container border border-brand-gold/40 shrink-0">
+        <button type="button" onclick="setLang(&#39;th&#39;)" id="lang-th" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm bg-brand-gold text-on-brand-gold transition-colors duration-state-change">TH</button>
+        <button type="button" onclick="setLang(&#39;en&#39;)" id="lang-en" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-on-primary transition-colors duration-state-change">EN</button>
+        <button type="button" onclick="setLang(&#39;mm&#39;)" id="lang-mm" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-on-primary transition-colors duration-state-change">MM</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-44 flex flex-col gap-gutter-lg">
+      <div>
+        <h2 class="font-headline text-headline-lg text-on-surface" data-i18n="pageTitle">บันทึกรายรับ-รายจ่าย &amp; เลือกสินค้า</h2>
+        <p class="font-body text-body-md text-on-surface-variant" data-i18n="pageSubtitle">เลือกสินค้าเนื้อไก่จากประกาศราคาล่าสุด (บาท/กก.)</p>
+      </div>
+
+      <!-- Segmented Tabs: Income vs Expense -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Transaction type" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <button type="button" role="tab" id="tab-income" aria-selected="true" onclick="setTxType(&#39;income&#39;)" class="py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" data-i18n="tabIncome">รายรับ (ขายสินค้า)</span>
+          </button>
+          <button type="button" role="tab" id="tab-expense" aria-selected="false" onclick="setTxType(&#39;expense&#39;)" class="py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high">
+            <span data-design-text-token="label-lg" data-i18n="tabExpense">รายจ่าย (ต้นทุน)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Customer / Note Input + Search -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface" data-i18n="labelCustomer">ชื่อลูกค้า / รายละเอียด</span>
+          <input id="tx-customer" type="text" placeholder="เช่น ร้านข้าวมันไก่เจ๊พร" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface" data-i18n="labelSearch">ค้นหาสินค้าเนื้อไก่</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-outline text-[20px]">search</span>
+            <input id="product-search" oninput="renderProducts()" type="search" placeholder="ปีกกลาง, สะโพก, ไก่ย่าง..." class="w-full rounded-md border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+      </section>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" onclick="setCategory(&#39;all&#39;)" id="cat-all" class="px-gutter-md py-gutter-xs rounded-full bg-brand-gold text-on-brand-gold font-label text-label-lg shrink-0" data-i18n="catAll">ทั้งหมด (26)</button>
+        <button type="button" onclick="setCategory(&#39;fresh&#39;)" id="cat-fresh" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-lg shrink-0" data-i18n="catFresh">ชิ้นส่วนไก่สด</button>
+        <button type="button" onclick="setCategory(&#39;grilled&#39;)" id="cat-grilled" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-lg shrink-0" data-i18n="catGrilled">ไก่ย่างเขาสวนกวาง</button>
+        <button type="button" onclick="setCategory(&#39;promo&#39;)" id="cat-promo" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-lg shrink-0" data-i18n="catPromo">สินค้าโปรโมชัน</button>
+      </div>
+
+      <!-- Product Selection Grid -->
+      <section id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+        <!-- Populated from official price list -->
+      </section>
+
+      <!-- Custom Expense Box (visible when expense tab selected) -->
+      <section id="expense-box" class="hidden bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-md text-on-surface" data-i18n="expenseBoxTitle">ระบุยอดรายจ่ายทั่วไป (บาท)</h3>
+        <input id="custom-expense-amt" type="number" inputmode="numeric" placeholder="0" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-headline-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      </section>
+
+      <!-- Toast Feedback -->
+      <div id="save-toast" role="status" class="hidden fixed top-20 inset-x-4 max-w-md mx-auto z-40 bg-success text-on-success rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]">check_circle</span>
+          <span class="font-label text-label-lg" data-i18n="toastSaved">บันทึกลงเครื่องและซิงค์ Co sale-PD แล้ว</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sticky Checkout / Save Bar -->
+    <div class="fixed bottom-16 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-gutter-lg py-gutter-md">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-gutter-md">
+        <div>
+          <p class="font-label text-label-sm text-on-surface-variant" data-i18n="totalLabel">ยอดรวมรายการที่เลือก</p>
+          <p id="cart-total" class="font-headline text-headline-lg text-primary tabular-nums">฿0</p>
+        </div>
+        <button type="button" onclick="saveTransaction()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg" data-i18n="btnSave">บันทึกลงบัญชี</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-5xl mx-auto grid grid-cols-4 gap-gutter-xs px-gutter-sm py-gutter-sm">
+        <a href="../summary/SummaryDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+          <span data-i18n="navSummary">สรุปยอด</span>
+        </a>
+        <a href="../record/RecordAndProducts.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-surface-variant text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">shopping_bag</span>
+          <span data-i18n="navRecord">บันทึก/สินค้า</span>
+        </a>
+        <a href="../quotation/QuotationBuilder.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]">description</span>
+          <span data-i18n="navQuote">ใบเสนอราคา</span>
+        </a>
+        <a href="../auth/GmailSignIn.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]">account_circle</span>
+          <span data-i18n="navAuth">บัญชี Gmail</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="bdae1748da4ebdbb===../../uploads/product-3_0-1eb89d.jpg|||02ddadf0a6b5d096===../../uploads/product-6_0-a947fe.jpg|||510b156f3029924b===../../uploads/product-2_0-8fcce7.jpg|||7b9ca5ccf29dc5ff===../../uploads/product-4_0-1e0c7e.jpg|||1cc5ceed58b06f87===../../uploads/product-5_0-399e2f.jpg|||ce15d51407c23985===../../uploads/product-1_0-303b22.jpg">
+    const PRODUCTS = [
+      { id: 'p1', name: 'T-C4/5/6', pack: '10 KG • Unsize', price: 63, unitKg: 10, cat: 'fresh' },
+      { id: 'p2', name: 'T-เนื้ออกเดี่ยว 5KG/ถุง', pack: '5 KG • Unsize', price: 74, unitKg: 5, cat: 'fresh' },
+      { id: 'p3', name: 'T-เนื้ออกเดี่ยวลอกหนัง 5KG/ถุง', pack: '5 KG • Unsize', price: 84, unitKg: 5, cat: 'fresh' },
+      { id: 'p4', name: 'T-สันใน 5KG/ถุง', pack: '5 KG • Unsize', price: 89, unitKg: 5, cat: 'fresh' },
+      { id: 'p5', name: 'T-ปีกบน 5KG/ถุง', pack: '5 KG • Unsize', price: 79, unitKg: 5, cat: 'fresh' },
+      { id: 'p6', name: 'T-ปีกปลาย 5KG/ถุง', pack: '5 KG • Unsize', price: 103, unitKg: 5, cat: 'fresh' },
+      { id: 'p7', name: 'T-ปีกเต็ม 5KG/ถุง', pack: '5 KG • Unsize', price: 90, unitKg: 5, cat: 'fresh' },
+      { id: 'p8', name: 'T-ปีกกลาง 5KG/ถุง', pack: '5 KG • Unsize', price: 123, unitKg: 5, cat: 'fresh' },
+      { id: 'p9', name: 'T-ปลายปีก 5KG/ถุง', pack: '5 KG • Unsize', price: 17, unitKg: 5, cat: 'fresh' },
+      { id: 'p10', name: 'T-น่อง 5KG/ถุง', pack: '5 KG • Unsize', price: 82, unitKg: 5, cat: 'fresh' },
+      { id: 'p11', name: 'T-สะโพก 5KG/ถุง', pack: '5 KG • Unsize', price: 93, unitKg: 5, cat: 'fresh', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBFRY__u8DC9SjzrX3Q82Udb2pYBuVnFj6qbtmN0Ih-WyX-8zeWy03hbRX4431yEoCjIj50dMoEHrjgViA8rpys77HIWA6Lrm2Iqs4YsznBbvlj7PoSwRq9IRYQj-vF-e3EUb6KzLgxLvvvxcwhDCi-sCZB-yoj-EqpM84kPcX8rOISe-ORBqaHZxSBCZe3Z8QSY3HM-VV7SKJbgSYkUjf744-n0CePNBUn_AdpDeaIB2ed2NNiVwQGJNEc' },
+      { id: 'p12', name: 'T-น่องติดสะโพก 5KG/ถุง(M)', pack: '5 KG • Unsize', price: 87, unitKg: 5, cat: 'fresh', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDtk9evEHbUxZkdUez9_kPF1UCyUUJBdDlyVJyadSx0BPBdMLpjXoK4qP1-uulFGtSDmrGhxyFTsmwhiAAMDwne3pDnzjgAR6z-0fQtkntX-aP0vbNLfIYlFZH4QCLTmyrepesg8bVnf7Ck0t6eJlluDUuoXxJeMjKtEdhwxL-j2qqd7xr5RT41yMxvw07QbtAkWGm-hf2_wbIMqpnXuMwE1N-0yCHKBdjeizAtd2jMNsWZdxCSiiJzUr-C' },
+      { id: 'p13', name: 'T-น่องติดสะโพกคัดไซส์ (S/M/L/XL)', pack: '5 KG • 200-450g', price: 90, unitKg: 5, cat: 'fresh' },
+      { id: 'p14', name: 'T-น่องติดสะโพกสับ 5KG/ถุง(M)', pack: '5 KG • Unsize', price: 90, unitKg: 5, cat: 'fresh' },
+      { id: 'p15', name: 'T-ขาซี 5KG/ถุง', pack: '5 KG • Unsize', price: 47, unitKg: 5, cat: 'fresh' },
+      { id: 'p16', name: 'T-ขาซี(ตัดเล็บ) 5KG/ถุง', pack: '5 KG • Unsize', price: 58, unitKg: 5, cat: 'fresh' },
+      { id: 'p17', name: 'T-ข้อสั้น 5KG/ถุง', pack: '5 KG • Unsize', price: 57, unitKg: 5, cat: 'fresh' },
+      { id: 'p18', name: 'T-โครง 5KG/ถุง', pack: '5 KG • Unsize', price: 20, unitKg: 5, cat: 'fresh' },
+      { id: 'p19', name: 'T-เครื่องในผ่า(คัดใหญ่) โปรโมชัน', pack: '5 KG • ลดจาก 75.-', price: 65, unitKg: 5, cat: 'promo', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDjO7wjRL-YeVOKwYaRDAcBZX9wImDtOoU7Ith2LlTVqNxzRTbe8pwx5dEGxWeEidqoznAuHlyhVbu2ZX8f0VvtI-_wc8xp11il6rNtepZdA5ZMAMc7axe9qeM4TkRVc1l7JBGmoK2OJzyB9l--K6xBrpbrkjn4AePXIyrXZ5retIxt3lafRkbyOq00UMO67RYpFtURzFP_B8QGEjCWt7rH38LXtmoFqlxXg036wldhesuqlApI2SPJhvw' },
+      { id: 'p20', name: 'T-เครื่องในผ่า 5 KG', pack: '5 KG • Unsize', price: 55, unitKg: 5, cat: 'fresh' },
+      { id: 'p21', name: 'T-ไก่สับแกง 5 KG', pack: '5 KG • Unsize', price: 63, unitKg: 5, cat: 'fresh' },
+      { id: 'p22', name: 'ไก่ย่างเขาสวนกวางผ่าอก(ไม่หมัก)', pack: '10 ตัว • ไซส์ 6-9', price: 80, unitKg: 10, cat: 'grilled', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAwmXqpYWhjDikfK1gTcboQ-RKSfYBUgHo2SIpXfykv5EFJRcRx0EDTRFWcB8Qaq8rlghaJlOFKtVgN8sgUvW6uAGF-Q-E1iP5J9eUn_TVuwsiHB2EriWzwbS2BrqQA6lBrILTxwrxnD8dDDQN3i6Nhpy5CS0spRzK-RmwESqzf2hRaWj00gUTG5rCO5QCzTYrGHa4Ym3zhOukpW0O6jBDE0nswitycJ_so_b5vw52ryVK0nmCClZ1xcHQ' },
+      { id: 'p23', name: 'ไก่ย่างเขาสวนกวางตัดหัว/ขา(ไม่หมัก)', pack: '10 ตัว • ไซส์ 6-7', price: 90, unitKg: 10, cat: 'grilled' },
+      { id: 'p24', name: 'ไก่ย่างเขาสวนกวาง(หมักหนีบไม้)', pack: '5 ตัว • ไซส์ 6-9', price: 110, unitKg: 5, cat: 'grilled', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDty7YRmWRSiIKekOF1ffz2SMbS1Xai-txc_HoboYDusZ_qvgE0xTZavwYaU7neB_hKbxc2VQBz9sUDNSZAWDbERevVVWashK0qu6rhRTbijT2COxMY56_KK50ZlcfggEtKtYUVXBz9qEkwYas9VBMnmsnqn29uTzn3oS9cYyuLnPd7u9xLzm91Y6-vyQEuQohzFSm0lNzhulWpGpml3AfPwB40f_EtCcikXIU8figLEubc3WxO7zfShrEr' },
+      { id: 'p25', name: 'ไก่ย่างเขาสวนกวาง(หมักไม่หนีบไม้)', pack: '10 ตัว • ไซส์ 7', price: 120, unitKg: 10, cat: 'grilled' },
+      { id: 'p26', name: 'ไก่ขุนไหว้เจ้าแช่แข็ง (โปรโมชัน)', pack: '1 ตัว • ปกติ 89.-', price: 85, unitKg: 2, cat: 'promo', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDymPaIGeM3PvdyjHcN_ElYirms0-NKNoZKA_M9y_Q3xGUbhOPXh2Lvv-dQ3EfoaX_iSPjulCtPWRdxS5qdfe4ZNYMz0A3ouEJkwZs3hNNMS-P1EHW9D7SLQkW2woY4OX7oY4tGqQoEhpEyJFerNqWZV7huNHl3qYMgcm4KW-KZ2vlIrHjFbQExQuX5I6cKuoICWJ5pAHLzSxoLWRSxsyhwxKnpmmMh2VGW39H4FxUfCISP8l8a0y6Eev5Z' }
+    ];
+
+    const I18N = {
+      th: {
+        brandName: 'ไก่นำโชค จำกัด',
+        pageTitle: 'บันทึกรายรับ-รายจ่าย & เลือกสินค้า',
+        pageSubtitle: 'เลือกสินค้าเนื้อไก่จากประกาศราคาล่าสุด (บาท/กก.)',
+        tabIncome: 'รายรับ (ขายสินค้า)',
+        tabExpense: 'รายจ่าย (ต้นทุน)',
+        labelCustomer: 'ชื่อลูกค้า / รายละเอียด',
+        labelSearch: 'ค้นหาสินค้าเนื้อไก่',
+        catAll: 'ทั้งหมด (26)',
+        catFresh: 'ชิ้นส่วนไก่สด',
+        catGrilled: 'ไก่ย่างเขาสวนกวาง',
+        catPromo: 'สินค้าโปรโมชัน',
+        expenseBoxTitle: 'ระบุยอดรายจ่ายทั่วไป (บาท)',
+        toastSaved: 'บันทึกลงเครื่องและซิงค์ Co sale-PD แล้ว',
+        totalLabel: 'ยอดรวมรายการที่เลือก',
+        btnSave: 'บันทึกลงบัญชี',
+        navSummary: 'สรุปยอด',
+        navRecord: 'บันทึก/สินค้า',
+        navQuote: 'ใบเสนอราคา',
+        navAuth: 'บัญชี Gmail'
+      },
+      en: {
+        brandName: 'Kai Nam Chok Co., Ltd.',
+        pageTitle: 'Record Ledger & Select Products',
+        pageSubtitle: 'Select wholesale chicken items from price sheet (THB/kg)',
+        tabIncome: 'Income (Sales)',
+        tabExpense: 'Expense (Cost)',
+        labelCustomer: 'Customer / Description',
+        labelSearch: 'Search chicken products',
+        catAll: 'All (26)',
+        catFresh: 'Fresh Cuts',
+        catGrilled: 'Grilled Chicken',
+        catPromo: 'Promotions',
+        expenseBoxTitle: 'Enter General Expense Amount (THB)',
+        toastSaved: 'Saved locally & synced to Co sale-PD',
+        totalLabel: 'Selected Total',
+        btnSave: 'Save to Ledger',
+        navSummary: 'Summary',
+        navRecord: 'Record',
+        navQuote: 'Quotation',
+        navAuth: 'Gmail Sync'
+      },
+      mm: {
+        brandName: 'ကိုင်နမ်ချုပ် ကုမ္ပဏီ',
+        pageTitle: 'စာရင်းသွင်းရန်နှင့် ကြက်သားရွေးချယ်ရန်',
+        pageSubtitle: 'နောက်ဆုံးဈေးနှုန်းစာရင်းမှ ကြက်သားရွေးချယ်ပါ (ဘတ်/ကီလို)',
+        tabIncome: 'ဝင်ငွေ (အရောင်း)',
+        tabExpense: 'ထွက်ငွေ (ကုန်ကျစရိတ်)',
+        labelCustomer: 'ဖောက်သည်အမည် / အကြောင်းအရာ',
+        labelSearch: 'ကြက်သားအမျိုးအစား ရှာဖွေရန်',
+        catAll: 'အားလုံး (၂၆)',
+        catFresh: 'ကြက်သားစိမ်း',
+        catGrilled: 'ကြက်ကင်',
+        catPromo: 'ပရိုမိုးရှင်း',
+        expenseBoxTitle: 'အထွေထွေကုန်ကျစရိတ် ထည့်သွင်းပါ (ဘတ်)',
+        toastSaved: 'စက်ထဲတွင် သိမ်းပြီး Co sale-PD နှင့် ချိတ်ဆက်ပြီးပါပြီ',
+        totalLabel: 'ရွေးချယ်ထားသော စုစုပေါင်း',
+        btnSave: 'စာရင်းသွင်းမည်',
+        navSummary: 'အကျဉ်းချုပ်',
+        navRecord: 'စာရင်းသွင်း',
+        navQuote: 'ဈေးနှုန်းလွှာ',
+        navAuth: 'Gmail အကောင့်'
+      }
+    };
+
+    let currentTxType = 'income';
+    let currentCat = 'all';
+    const cart = {};
+
+    function setLang(lang) {
+      try { localStorage.setItem('knc_lang', lang); } catch (e) {}
+      const dict = I18N[lang] || I18N.th;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      ['th', 'en', 'mm'].forEach(code => {
+        const btn = document.getElementById('lang-' + code);
+        if (!btn) return;
+        btn.className = code === lang
+          ? 'px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm bg-brand-gold text-on-brand-gold transition-colors duration-state-change'
+          : 'px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-on-primary transition-colors duration-state-change';
+      });
+    }
+
+    function setTxType(type) {
+      currentTxType = type;
+      const incBtn = document.getElementById('tab-income');
+      const expBtn = document.getElementById('tab-expense');
+      const expBox = document.getElementById('expense-box');
+      if (type === 'income') {
+        incBtn.className = 'py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change';
+        expBtn.className = 'py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high';
+        expBox.classList.add('hidden');
+      } else {
+        expBtn.className = 'py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change';
+        incBtn.className = 'py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high';
+        expBox.classList.remove('hidden');
+      }
+      updateTotal();
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      ['all', 'fresh', 'grilled', 'promo'].forEach(c => {
+        const el = document.getElementById('cat-' + c);
+        if (!el) return;
+        el.className = c === cat
+          ? 'px-gutter-md py-gutter-xs rounded-full bg-brand-gold text-on-brand-gold font-label text-label-lg shrink-0'
+          : 'px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-lg shrink-0';
+      });
+      renderProducts();
+    }
+
+    function updateQty(id, delta) {
+      const next = Math.max(0, (cart[id] || 0) + delta);
+      if (next === 0) delete cart[id];
+      else cart[id] = next;
+      renderProducts();
+      updateTotal();
+    }
+
+    function updateTotal() {
+      let total = 0;
+      Object.keys(cart).forEach(id => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (p) total += cart[id] * p.price * p.unitKg;
+      });
+      if (currentTxType === 'expense') {
+        const customAmt = parseFloat(document.getElementById('custom-expense-amt').value || '0');
+        if (!isNaN(customAmt)) total += customAmt;
+      }
+      document.getElementById('cart-total').textContent = '฿' + total.toLocaleString('en-US');
+    }
+
+    document.getElementById('custom-expense-amt').addEventListener('input', updateTotal);
+
+    function renderProducts() {
+      const q = (document.getElementById('product-search').value || '').toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCat === 'all' || p.cat === currentCat;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.pack.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const bagPrice = p.price * p.unitKg;
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border ${qty > 0 ? 'border-primary' : 'border-outline-variant'} rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-start gap-gutter-md min-w-0">
+                ${p.img ? `<img src="${p.img}" alt="${p.name}" class="w-12 h-12 rounded-md object-cover shrink-0 border border-outline-variant">` : ''}
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${p.name}</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">${p.pack}</p>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums shrink-0">฿${p.price}/กก.</span>
+            </header>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">฿${bagPrice.toLocaleString('en-US')} / หน่วย</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="updateQty('${p.id}', -1)" class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-label text-label-lg flex items-center justify-center">-</button>
+                <span class="font-mono text-mono-md w-6 text-center tabular-nums">${qty}</span>
+                <button type="button" onclick="updateQty('${p.id}', 1)" class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center">+</button>
+              </div>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function saveTransaction() {
+      let total = 0;
+      const items = [];
+      Object.keys(cart).forEach(id => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (p) {
+          total += cart[id] * p.price * p.unitKg;
+          items.push(`${p.name} x${cart[id]}`);
+        }
+      });
+      if (currentTxType === 'expense') {
+        const customAmt = parseFloat(document.getElementById('custom-expense-amt').value || '0');
+        if (!isNaN(customAmt) && customAmt > 0) {
+          total += customAmt;
+          if (items.length === 0) items.push('ค่าใช้จ่ายทั่วไป');
+        }
+      }
+      if (total <= 0) return;
+
+      const customer = document.getElementById('tx-customer').value.trim() || 'ลูกค้าทั่วไป';
+      const entry = {
+        id: 'tx_' + Date.now(),
+        type: currentTxType,
+        title: items.join(', '),
+        customer: customer,
+        amount: total,
+        date: '2 ธ.ค. 2569',
+        isUser: true
+      };
+
+      try {
+        const raw = localStorage.getItem('knc_transactions');
+        const list = raw ? JSON.parse(raw) : [];
+        list.unshift(entry);
+        localStorage.setItem('knc_transactions', JSON.stringify(list));
+      } catch (e) {}
+
+      Object.keys(cart).forEach(k => delete cart[k]);
+      document.getElementById('tx-customer').value = '';
+      document.getElementById('custom-expense-amt').value = '';
+      renderProducts();
+      updateTotal();
+
+      const toast = document.getElementById('save-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    (function init() {
+      let savedLang = 'th';
+      try { savedLang = localStorage.getItem('knc_lang') || 'th'; } catch (e) {}
+      setLang(savedLang);
+      renderProducts();
+      updateTotal();
+    })();
+  </script>
+
+
+</body></html>

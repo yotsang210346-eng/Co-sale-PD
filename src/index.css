@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #B91C1C;
+  --color-brand-gold: #FACC15;
+  --color-on-brand-gold: #3C2F00;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-primary: #93000B;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #B91C1C;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #904D00;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFDCC3;
+  --color-on-secondary-container: #4D2600;
+  --color-tertiary: #735C00;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FFE083;
+  --color-on-tertiary-container: #3C2F00;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-background: #FFF8F5;
+  --color-on-background: #1F1B17;
+  --color-surface: #FFF8F5;
+  --color-surface-dim: #E2D8D2;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #FCF2EB;
+  --color-surface-container: #F6ECE6;
+  --color-surface-container-high: #F0E6E0;
+  --color-surface-container-highest: #EAE1DA;
+  --color-on-surface: #1F1B17;
+  --color-surface-variant: #FFDAD6;
+  --color-on-surface-variant: #5B403D;
+  --color-outline: #8F6F6C;
+  --color-outline-variant: #E4BEB9;
+  --color-inverse-surface: #342F2B;
+  --color-inverse-on-surface: #F9EFE8;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  --font-display: "Schibsted Grotesk", "Noto Sans Thai", "Noto Sans Myanmar", sans-serif;
+  --font-headline: "Schibsted Grotesk", "Noto Sans Thai", "Noto Sans Myanmar", sans-serif;
+  --font-title: "Commissioner", "Noto Sans Thai", "Noto Sans Myanmar", sans-serif;
+  --font-body: "Commissioner", "Noto Sans Thai", "Noto Sans Myanmar", sans-serif;
+  --font-label: "Commissioner", "Noto Sans Thai", "Noto Sans Myanmar", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+}
+
+@layer base {
+  body {
+    font-family: "Commissioner", "Noto Sans Thai", "Noto Sans Myanmar", sans-serif;
+    background-color: #FFF8F5;
+    color: #1F1B17;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.text-display-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+
+.text-mono-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .print-container {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
